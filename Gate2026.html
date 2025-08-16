@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GATE CSE 2026 Countdown</title>
+    <style>
+        body{
+            font-family:Arial, Helvetica, sans-serif;
+            background-color: rgb(37, 37, 37);
+            color: rgb(14, 211, 242);
+            text-align: center;
+            margin: 10%;
+            padding: 2px;
+            font-size: 150%;
+        }
+        #countdown{
+            font-size:400%;
+            animation: pulse 6s infinite;
+        }
+
+        @keyframes pulse{
+            0%{transform:scale(1); 
+                color:rgb(82, 232, 232);
+                text-shadow: 
+                              2px 2px 0 #b66969, 
+                                4px 4px 0 #000000;
+}
+
+            50%{transform:scale(1.1);
+                color:rgb(159, 247, 241);
+           text-shadow: 
+                         2px 2px 0 #b66969, 
+                            4px 4px 0 #000000;
+}
+                             
+            100%{transform:scale(1);
+                color:rgb(82, 232, 232);
+            text-shadow: 
+                         2px 2px 0 #b66969, 
+                            4px 4px 0 #000000;
+}
+
+        }
+    </style>
+</head>
+<body>
+    <h1>GATE CSE 2026 COUNTDOWN</h1>
+    <div id="countdown"></div>
+
+    <script>
+        const ExamDate= new Date("Feb 1, 2026 09:30:00").getTime();
+
+        let x = setInterval(function(){
+        const now= new Date().getTime();
+        const TimeLeft= ExamDate - now;
+
+        const days=Math.floor(TimeLeft/(24*60*60*1000));
+        const hours=Math.floor((TimeLeft %(24*60*60*1000))/(60*60*1000));
+        const minutes=Math.floor((TimeLeft % (60*60*1000))/(60*1000));
+        const seconds=Math.floor((TimeLeft % (60*1000))/1000);
+
+        document.getElementById("countdown").innerHTML = days+"d "+hours+"h "+minutes+"m "+seconds+"s ";
+
+        if(TimeLeft<=0){
+            clearInterval(x);
+            document.getElementById("countdown").innerHTML="EXAM STARTED!"
+        }
+        },1000);
+    </script>
+</body>
+</html>
